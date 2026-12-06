@@ -1,0 +1,23 @@
+# La Fiole Poilue — Registre (Cloudflare Workers, offre gratuite)
+name = "fiole-poilue"
+main = "src/index.js"
+compatibility_date = "2025-09-01"
+
+# L'application (page, scripts, images) : servie telle quelle, mise en cache par Cloudflare.
+[assets]
+directory = "./public"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+
+# Le registre : un Durable Object avec sa base SQLite (disponible sur l'offre gratuite).
+[[durable_objects.bindings]]
+name = "REGISTRE"
+class_name = "Registre"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Registre"]
+
+# Code d'installation : NE PAS l'écrire ici. Le définir comme secret :
+#   npx wrangler secret put SETUP_KEY
+# (ou tableau de bord Cloudflare > Workers > fiole-poilue > Paramètres > Variables et secrets).
